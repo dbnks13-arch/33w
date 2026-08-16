@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة خدماتي</title>
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #333;
+      padding-bottom: 30px;
+    }
+
+    header {
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.2rem;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    /* تنسيق بطاقة النموذج */
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #0f172a;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    /* تنسيق قائمة الخدمات */
+    .service-card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .service-info h4 {
+      color: #1e293b;
+      font-size: 1.1rem;
+    }
+
+    .service-info p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .btn-whatsapp {
+      background: #22c55e;
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      width: auto;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>دليل الخدمات المحلية</h1>
+  </header>
+
+  <div class="container">
+    
+    <!-- نموذج إضافة خدمة -->
+    <div class="card">
+      <h3>إضافة خدمة جديدة (لمقدمي الخدمات)</h3>
+      <input type="text" id="providerName" placeholder="اسمك أو اسم المؤسسة">
+      <select id="serviceType">
+        <option value="خدمات شاحنات">خدمات شاحنات</option>
+        <option value="صرف صحي">صرف صحي</option>
+        <option value="تعليم قيادة">تعليم قيادة</option>
+      </select>
+      <input type="tel" id="whatsappNum" placeholder="رقم الواتساب (مثال: 96899000000)">
+      <button onclick="addService()">نشر الخدمة الآن</button>
+    </div>
+
+    <!-- قائمة عرض الخدمات -->
+    <h3 style="margin-bottom: 12px;">الخدمات المتاحة:</h3>
+    <div id="servicesContainer">
+      <!-- يتم عرض الخدمات هنا تلقائياً -->
+    </div>
+
+  </div>
+
+  <script>
+    // البيانات الأولية المجهزة للعرض
+    let services = [
+      { name: "أحمد البلوشي", type: "خدمات شاحنات", phone: "96890000000" },
+      { name: "مكتب الأمانة", type: "صرف صحي", phone: "96891111111" }
+    ];
+
+    // دالة عرض الخدمات داخل الصفحة
+    function renderServices() {
+      const container = document.getElementById('servicesContainer');
+      container.innerHTML = '';
+
+      services.forEach(service => {
+        const item = document.createElement('div');
+        item.className = 'service-card';
+        item.innerHTML = `
+          <div class="service-info">
+            <h4>${service.name}</h4>
+            <p><span class="badge">${service.type}</span></p>
+          </div>
+          <a class="btn-whatsapp" href="https://wa.me/${service.phone}" target="_blank">تواصل واتساب</a>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    // دالة إضافة خدمة جديدة من قبل المستخدم
+    function addService() {
+      const name = document.getElementById('providerName').value.trim();
+      const type = document.getElementById('serviceType').value;
+      const phone = document.getElementById('whatsappNum').value.trim();
+
+      if (!name || !phone) {
+        alert('الرجاء إدخال كافة البيانات بشكل صحيح');
+        return;
+      }
+
+      // إضافة الخدمة لأول القائمة
+      services.unshift({ name: name, type: type, phone: phone });
+      
+      // إعادة تحديث الواجهة
+      renderServices();
+
+      // تفريغ الحقول بعد الإضافة
+      document.getElementById('providerName').value = '';
+      document.getElementById('whatsappNum').value = '';
+    }
+
+    // تشغيل دالة العرض تلقائياً عند فتح الصفحة
+    renderServices();
+  </script>
+
+</body>
+</html>
